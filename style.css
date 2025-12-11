@@ -1,0 +1,153 @@
+
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- BODY BACKGROUND ---------- */
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at 20% 20%, #0a0a23, #000014);
+    color: #fff;
+    position: relative;
+    overflow: auto; /* Allow JS updates to show properly */
+}
+
+/* ---------- Floating Soft Particles ---------- */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px) repeat;
+    background-size: 25px 25px;
+    animation: float-particles 30s linear infinite;
+    opacity: 0.4;
+    pointer-events: none; /* Fix: lets clicks go through */
+}
+
+@keyframes float-particles {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50px); }
+}
+
+/* ---------- Light/Dark Mode ---------- */
+@media (prefers-color-scheme: light) {
+    body {
+        background: linear-gradient(135deg, #b0d8ff, #6ca3ff);
+        color: #000;
+    }
+}
+
+/* ---------- Neon Label ---------- */
+label {
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #b886ff, 0 0 25px #8A2BE2;
+    font-weight: 600;
+}
+
+/* ---------- Neon Glass Input ---------- */
+input {
+    width: 320px;
+    padding: 15px;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    font-size: 20px;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 0 15px rgba(138,43,226,0.5),
+                0 0 25px rgba(0,200,255,0.4);
+    transition: 0.3s ease;
+}
+
+input:focus {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px #8A2BE2,
+                0 0 50px #00CFFF;
+}
+
+/* ---------- Neon Button ---------- */
+button {
+    margin-top: 20px;
+    padding: 14px 35px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #8A2BE2, #00CFFF);
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(138,43,226,0.8),
+                0 0 40px rgba(0,200,255,0.6);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 35px #8A2BE2,
+                0 0 60px #00CFFF;
+}
+
+/* ---------- Glass Weather Card ---------- */
+#main {
+    margin-top: 35px;
+    padding: 30px 50px;
+    border-radius: 25px;
+    position: relative;
+    min-width: 280px;
+    min-height: 120px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 42px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 12px #b57aff;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4),
+                inset 0 0 30px rgba(255,255,255,0.15);
+    transform: perspective(600px) rotateX(8deg);
+    animation: glass-pop 0.6s ease;
+}
+
+@keyframes glass-pop {
+    from { opacity: 0; transform: perspective(600px) rotateX(35deg) scale(0.7); }
+    to { opacity: 1; transform: perspective(600px) rotateX(8deg) scale(1); }
+}
+
+/* ---------- Thermometer Bar ---------- */
+#main::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 80px;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(to top, red, yellow, lime);
+    border-radius: 50px;
+    animation: heat 2s infinite alternate;
+}
+
+@keyframes heat {
+    from { height: 40px; filter: hue-rotate(0deg); }
+    to { height: 100px; filter: hue-rotate(120deg); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    input { width: 250px; font-size: 18px; }
+    label { font-size: 22px; }
+    button { padding: 12px 25px; font-size: 18px; }
+    #main { font-size: 30px; padding: 20px 30px; }
+}
